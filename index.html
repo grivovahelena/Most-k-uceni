@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Most k učení - Interaktivní zpráva</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 400px;
+    }
+
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .diamond-shape {
+      width: 40px;
+      height: 40px;
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+
+    .diamond-inner {
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .tab-btn.active {
+      background-color: #0d9488;
+      color: white;
+      border-color: #0d9488;
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans leading-relaxed antialiased">
+  <div class="flex flex-col md:flex-row min-h-screen">
+    <nav class="md:w-64 bg-stone-900 text-stone-200 flex-shrink-0 md:sticky md:top-0 md:h-screen overflow-y-auto z-20 shadow-xl">
+      <div class="p-6">
+        <h1 class="text-2xl font-bold text-teal-400 mb-2 tracking-tight">Most k učení</h1>
+        <p class="text-sm text-stone-400 mb-8">Interaktivní projektová zpráva</p>
+        <ul class="space-y-2">
+          <li><a href="#uvod" class="block py-2 px-4 rounded hover:bg-stone-800 hover:text-teal-300 transition-colors">📌 Úvod a Problém</a></li>
+          <li><a href="#cilova-skupina" class="block py-2 px-4 rounded hover:bg-stone-800 hover:text-teal-300 transition-colors">🎯 Cílová skupina</a></li>
+          <li><a href="#vyzkum" class="block py-2 px-4 rounded hover:bg-stone-800 hover:text-teal-300 transition-colors">🔍 Výzkum a Zjištění</a></li>
+          <li><a href="#proces" class="block py-2 px-4 rounded hover:bg-stone-800 hover:text-teal-300 transition-colors">💎 Proces (Double Diamond)</a></li>
+          <li><a href="#role-ai" class="block py-2 px-4 rounded hover:bg-stone-800 hover:text-teal-300 transition-colors">🤖 Role AI a Etika</a></li>
+          <li><a href="#zaver" class="block py-2 px-4 rounded hover:bg-stone-800 hover:text-teal-300 transition-colors">📈 Přínosy a Závěr</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="flex-1 w-full max-w-5xl mx-auto px-6 py-8 md:px-12 md:py-12">
+      <section id="uvod" class="mb-16 scroll-mt-12">
+        <div class="bg-teal-700 text-white p-8 rounded-2xl shadow-lg mb-8 bg-gradient-to-br from-teal-800 to-teal-600">
+          <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Digitální AI pomocník pro inkluzivní vzdělávání</h2>
+          <p class="text-lg md:text-xl opacity-90 max-w-3xl">Tento dashboard interaktivně shrnuje projekt "Most k učení". Představuje cestu od identifikace kritického nedostatku času pedagogů až po návrh funkčního prototypu AI asistenta, který transformuje běžné učivo pro žáky se specifickými poruchami učení (SPU).</p>
+        </div>
+
+        <h3 class="text-2xl font-bold text-stone-800 mb-4 border-b-2 border-teal-500 pb-2 inline-block">Jádro problému: Časová past</h3>
+        <p class="mb-6 text-lg text-stone-600">V této sekci vizualizujeme hlavní bariéru inkluzivního vzdělávání. Úprava pracovních listů (odstranění šumu, rozfázování) trvá příliš dlouho, což vede k frustraci pedagogů i žáků.</p>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+          <div class="chart-container">
+            <canvas id="timeComparisonChart" aria-label="Graf porovnání času" role="img"></canvas>
+          </div>
+          <p class="text-sm text-center text-stone-500 mt-4">Data z uživatelského výzkumu: Porovnání odhadované doby přípravy 1 pracovního listu.</p>
+        </div>
+      </section>
+
+      <section id="cilova-skupina" class="mb-16 scroll-mt-12">
+        <h3 class="text-2xl font-bold text-stone-800 mb-4 border-b-2 border-teal-500 pb-2 inline-block">Pro koho je projekt určen?</h3>
+        <p class="mb-6 text-lg text-stone-600">Asistent slouží primárně dospělým profesionálům, kteří následně zprostředkovávají upravený obsah žákům. Projekt odmítá diagnostiku a přímou interakci AI s dětmi.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="glass-panel p-6 rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition-shadow bg-white">
+            <div class="text-4xl mb-4">👩‍🏫</div>
+            <h4 class="text-xl font-bold text-teal-800 mb-2">Primární uživatelé</h4>
+            <p class="text-stone-700"><strong>Učitelé 1. stupně ZŠ a asistenti pedagoga.</strong> Nástroj jim poskytuje metodickou jistotu a okamžitou podporu.</p>
+          </div>
+          <div class="glass-panel p-6 rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition-shadow bg-white">
+            <div class="text-4xl mb-4">🧒</div>
+            <h4 class="text-xl font-bold text-rose-700 mb-2">Nepřímí uživatelé</h4>
+            <p class="text-stone-700"><strong>Žáci mladšího školního věku (6–11 let).</strong> Děti, které potřebují vyšší míru podpory při učení.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="vyzkum" class="mb-16 scroll-mt-12">
+        <h3 class="text-2xl font-bold text-stone-800 mb-4 border-b-2 border-teal-500 pb-2 inline-block">Hlavní zjištění z výzkumu</h3>
+        <div class="space-y-4" id="findings-container"></div>
+      </section>
+
+      <section id="proces" class="mb-16 scroll-mt-12">
+        <h3 class="text-2xl font-bold text-stone-800 mb-4 border-b-2 border-teal-500 pb-2 inline-block">Průchod projektem: Double Diamond</h3>
+        <div class="flex flex-wrap gap-2 mb-6 border-b border-stone-300 pb-4">
+          <button class="tab-btn active px-5 py-2 rounded-full font-semibold border-2 border-stone-300 text-stone-600 hover:border-teal-500 transition-all" data-target="discover">1. Discover</button>
+          <button class="tab-btn px-5 py-2 rounded-full font-semibold border-2 border-stone-300 text-stone-600 hover:border-teal-500 transition-all" data-target="define">2. Define</button>
+          <button class="tab-btn px-5 py-2 rounded-full font-semibold border-2 border-stone-300 text-stone-600 hover:border-teal-500 transition-all" data-target="develop">3. Develop</button>
+          <button class="tab-btn px-5 py-2 rounded-full font-semibold border-2 border-stone-300 text-stone-600 hover:border-teal-500 transition-all" data-target="deliver">4. Deliver</button>
+        </div>
+
+        <div class="bg-white p-8 rounded-xl shadow-sm border border-stone-200 min-h-[220px]">
+          <div id="discover" class="tab-content block"><h4 class="text-2xl font-bold text-teal-700 mb-3">🔍 Objevování problému</h4></div>
+          <div id="define" class="tab-content hidden"><h4 class="text-2xl font-bold text-teal-700 mb-3">🎯 Definování řešení</h4></div>
+          <div id="develop" class="tab-content hidden"><h4 class="text-2xl font-bold text-teal-700 mb-3">💡 Vývoj a prototypování</h4></div>
+          <div id="deliver" class="tab-content hidden"><h4 class="text-2xl font-bold text-teal-700 mb-3">🚀 Dodání a iterace</h4></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const chartData = {
+      labels: ['Běžná praxe (ruční úprava)', 'Most k učení (AI asistent)'],
+      timeInMinutes: [25, 1],
+      colors: ['rgba(225, 29, 72, 0.7)', 'rgba(13, 148, 136, 0.7)'],
+      borders: ['rgba(225, 29, 72, 1)', 'rgba(13, 148, 136, 1)']
+    };
+
+    const findingsData = [
+      { title: 'Čas je absolutní bariéra', source: 'Výzkum', type: 'rose', text: 'Časová náročnost ruční úpravy materiálů je hlavním důvodem, proč se inkluze v praxi omezuje.' },
+      { title: "Potřeba 'lidské kontroly'", source: 'Testování', type: 'teal', text: 'Učitelé chtějí AI návrhy k revizi, ne automatický tisk bez kontroly.' },
+      { title: 'GDPR jako strašák', source: 'Výzkum', type: 'rose', text: 'Mezi pedagogy panuje obava z vkládání dat do AI, proto je důležitá anonymizace.' }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initChart();
+      renderFindings();
+      setupTabs();
+      setupScrollSpy();
+    });
+
+    function initChart() {
+      const canvas = document.getElementById('timeComparisonChart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: chartData.labels,
+          datasets: [{
+            label: 'Odhadovaný čas úpravy 1 listu (v minutách)',
+            data: chartData.timeInMinutes,
+            backgroundColor: chartData.colors,
+            borderColor: chartData.borders,
+            borderWidth: 2,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (context) => `Čas: ${context.parsed.y} min` } }
+          },
+          scales: {
+            y: { beginAtZero: true, title: { display: true, text: 'Minuty' }, grid: { color: 'rgba(0,0,0,0.05)' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderFindings() {
+      const container = document.getElementById('findings-container');
+      if (!container) return;
+      const html = findingsData.map((item, index) => {
+        let badgeClass = 'bg-stone-200 text-stone-700';
+        if (item.type === 'rose') badgeClass = 'bg-rose-100 text-rose-800';
+        if (item.type === 'teal') badgeClass = 'bg-teal-100 text-teal-800';
+        return `
+          <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden transition-all duration-200">
+            <button class="w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none hover:bg-stone-50" data-index="${index}">
+              <div class="flex items-center gap-3">
+                <span class="text-xl font-bold text-stone-400">${index + 1}.</span>
+                <span class="font-semibold text-stone-800 text-lg">${item.title}</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="hidden sm:inline-block px-2 py-1 text-xs rounded-full font-medium ${badgeClass}">${item.source}</span>
+                <span id="icon-${index}" class="text-stone-400 transform transition-transform duration-200">▼</span>
+              </div>
+            </button>
+            <div id="content-${index}" class="hidden px-6 pb-5 pt-1 border-t border-stone-100">
+              <p class="text-stone-600 mt-2">${item.text}</p>
+            </div>
+          </div>`;
+      }).join('');
+      container.innerHTML = html;
+
+      container.querySelectorAll('button[data-index]').forEach((button) => {
+        button.addEventListener('click', () => toggleAccordion(Number(button.dataset.index)));
+      });
+    }
+
+    function toggleAccordion(index) {
+      const content = document.getElementById(`content-${index}`);
+      const icon = document.getElementById(`icon-${index}`);
+      if (!content || !icon) return;
+      const hidden = content.classList.toggle('hidden');
+      icon.style.transform = hidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    function setupTabs() {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach((b) => b.classList.remove('active'));
+          tabContents.forEach((c) => c.classList.add('hidden'));
+          btn.classList.add('active');
+          const targetId = btn.getAttribute('data-target');
+          const target = document.getElementById(targetId);
+          if (target) target.classList.remove('hidden');
+        });
+      });
+    }
+
+    function setupScrollSpy() {
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('nav ul li a');
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+          if (window.scrollY >= sectionTop - 150) current = section.getAttribute('id');
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove('bg-stone-800', 'text-teal-300');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('bg-stone-800', 'text-teal-300');
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
